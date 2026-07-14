@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Read the Mission WhiteCoat community guidelines before joining the WhatsApp group.">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="color-scheme" content="dark">
+<title>Mission WhiteCoat - Join Portal</title>
+
+<!-- Inter font, loaded from Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     DESIGN TOKENS
+     Dark, premium, editorial-minimal onboarding — Apple setup /
+     Notion / GitHub Docs / Linear. Not documentation, not gaming.
+     ============================================================ */
+  :root {
+    --bg:             #0b0b0d;  /* page background, near-black */
+    --surface:        #16161a;  /* card surface */
+    --surface-alt:    #1c1c21;  /* slightly lifted surface (meta chips) */
+    --surface-hover:  #e4e4e8;  /* hover state for light (CTA) buttons */
+    --border:         #2a2a30;  /* hairline borders */
+    --border-strong:  #38383f;  /* borders on hover/focus */
+    --text-primary:   #f5f5f7;  /* headings, primary copy */
+    --text-secondary: #a3a3ad;  /* body copy inside cards */
+    --text-muted:     #6d6d76;  /* captions, footer, meta labels */
+    --accent:         #7c8cff;  /* single restrained accent, used sparingly */
+    --accent-soft:    rgba(124, 140, 255, 0.18); /* focus-ring glow */
+    --cta-bg:         #f5f5f7;  /* primary button background (white) */
+    --cta-text:       #0b0b0d;  /* primary button text */
+    --radius-lg:      16px;
+    --radius-md:      12px;
+    --max-width:      680px;
+  }
+
+  /* ---------- Reset ---------- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  /* Prevents background scroll while the loading screen is visible */
+  body.is-loading {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--bg);
+    /* Faint radial vignette for depth — static, no animation */
+    background-image: radial-gradient(circle at 50% 0%, rgba(124, 140, 255, 0.05), transparent 55%);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* ---------- Focus visibility (accessibility) ---------- */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    border-radius: var(--radius-md);
+  }
+
+  /* ============================================================
+     LOADING SCREEN
+     Shown briefly on first load, then fades out. Subtle opacity
+     transition only — no motion, no scaling, no fancy animation.
+     ============================================================ */
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background-color: var(--bg);
+    transition: opacity 0.4s ease;
+  }
+
+  .loader.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loader-mark {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+  }
+
+  .loader-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Layout wrapper ---------- */
+  .page {
+    flex: 1;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 64px 24px 40px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ============================================================
+     HERO SECTION
+     ============================================================ */
+  .hero {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .hero-mark {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 24px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  h1.hero-title {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  .hero-quote {
+    max-width: 460px;
+    margin: 0 auto;
+    padding-left: 16px;
+    border-left: 2px solid var(--border-strong);
+    text-align: left;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-secondary);
+  }
+
+  /* ---------- Meta row: Last Updated / Reading Time ---------- */
+  .meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .meta-chip strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .meta-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     RULES CARD
+     ============================================================ */
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+
+  .rules-wrapper {
+    position: relative;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+
+  /* Reading-progress indicator along the top edge of the card */
+  .progress-track {
+    height: 3px;
+    width: 100%;
+    background-color: var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--accent);
+    transition: width 0.1s linear;
+  }
+
+  .rules-container {
+    max-height: 440px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 32px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .rules-container::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .rules-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .rules-container::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 999px;
+  }
+
+  /* Readable typography defaults for inserted rule content */
+  #rules-content h2,
+  #rules-content h3 {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin: 24px 0 10px 0;
+  }
+
+  #rules-content h2:first-child,
+  #rules-content h3:first-child {
+    margin-top: 0;
+  }
+
+  #rules-content p,
+  #rules-content li {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+
+  #rules-content ol,
+  #rules-content ul {
+    padding-left: 20px;
+    margin-bottom: 14px;
+  }
+
+  .rules-content-empty-note {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  /* Marker element the scroll-listener checks against */
+  #rules-end {
+    height: 1px;
+  }
+
+  /* Fade hint at the bottom of the card, suggesting more content below.
+     Purely a static gradient overlay — no animation. */
+  .fade-overlay {
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    bottom: 0;
+    height: 56px;
+    background: linear-gradient(to bottom, rgba(22, 22, 26, 0), rgba(22, 22, 26, 0.95));
+    pointer-events: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    transition: opacity 0.2s ease;
+  }
+
+  .fade-overlay.hidden {
+    opacity: 0;
+  }
+
+  /* ---------- Scroll hint ---------- */
+  .scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 22px;
+    transition: opacity 0.2s ease;
+  }
+
+  .scroll-hint.hidden {
+    display: none;
+  }
+
+  /* ============================================================
+     AGREEMENT
+     ============================================================ */
+  .agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    transition: border-color 0.15s ease;
+  }
+
+  .agreement:not(.disabled) {
+    border-color: var(--border-strong);
+  }
+
+  .agreement input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    cursor: not-allowed;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .agreement input[type="checkbox"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  .agreement label {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+    user-select: none;
+  }
+
+  .agreement.disabled label {
+    color: var(--text-muted);
+  }
+
+  /* ============================================================
+     BUTTONS
+     ============================================================ */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 15px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: not-allowed;
+    background-color: var(--surface-alt);
+    color: var(--text-muted);
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.05s ease;
+  }
+
+  .btn:not(:disabled) {
+    background-color: var(--cta-bg);
+    color: var(--cta-text);
+    cursor: pointer;
+  }
+
+  .btn:not(:disabled):hover {
+    background-color: var(--surface-hover);
+  }
+
+  .btn:not(:disabled):active {
+    transform: scale(0.99);
+  }
+
+  /* ============================================================
+     WELCOME / SUCCESS SCREEN
+     ============================================================ */
+  .welcome-section {
+    display: none;
+    text-align: center;
+    padding: 72px 24px;
+  }
+
+  .welcome-section.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .welcome-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--surface);
+    border: 1px solid var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+  }
+
+  .welcome-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .welcome-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .welcome-section h2 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+
+  .welcome-subtext {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 380px;
+    margin-bottom: 36px;
+  }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 36px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--cta-text);
+    background-color: var(--cta-bg);
+    border: none;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease;
+  }
+
+  .whatsapp-btn:hover {
+    background-color: var(--surface-hover);
+  }
+
+  .whatsapp-btn:active {
+    transform: scale(0.99);
+  }
+
+  .whatsapp-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Hide rules flow once continue is clicked */
+  .rules-flow {
+    display: block;
+  }
+
+  .rules-flow.hidden {
+    display: none;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ============================================================
+     MOBILE RESPONSIVENESS
+     ============================================================ */
+  @media (max-width: 600px) {
+    .page {
+      padding: 48px 18px 28px 18px;
+    }
+
+    h1.hero-title {
+      font-size: 29px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .page {
+      padding: 44px 16px 28px 16px;
+    }
+
+    h1.hero-title {
+      font-size: 26px;
+    }
+
+    .hero-quote {
+      font-size: 14px;
+    }
+
+    .meta-chip {
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+
+    .rules-container {
+      max-height: 360px;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .agreement {
+      padding: 14px;
+    }
+
+    .btn, .whatsapp-btn {
+      font-size: 15px;
+    }
+
+    .welcome-section {
+      padding: 48px 8px;
+    }
+
+    .welcome-section h2 {
+      font-size: 22px;
+    }
+  }
+
+  @media (max-width: 340px) {
+    h1.hero-title {
+      font-size: 23px;
+    }
+  }
+
+  /* ---------- Respect reduced-motion preference ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body class="is-loading">
+
+<!-- ============================================================
+     LOADING SCREEN
+     Shows briefly before the page content appears. Fades out
+     with a simple opacity transition and is then removed from
+     the accessibility tree and layout.
+     ============================================================ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark">MW</div>
+  <p class="loader-title">Mission WhiteCoat</p>
+</div>
+
+<div class="page">
+
+  <!-- ============ RULES FLOW (visible first) ============ -->
+  <div class="rules-flow" id="rules-flow">
+
+    <!-- ---------- Hero ---------- -->
+    <div class="hero">
+      <div class="hero-mark" aria-hidden="true">MW</div>
+      <p class="eyebrow">Mission WhiteCoat</p>
+      <h1 class="hero-title">Read Before You Enter</h1>
+      <blockquote class="hero-quote">
+        Joining this community means you agree to follow every rule.
+      </blockquote>
+
+      <!-- Last Updated / Estimated Reading Time -->
+      <div class="meta-row">
+        <div class="meta-chip">
+          <span class="meta-dot" aria-hidden="true"></span>
+          Last Updated&nbsp;<strong>July 2026</strong>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span id="reading-time">Estimated Read&nbsp;<strong>&lt; 1 min</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- Rules card ---------- -->
+    <p class="section-label" id="rules-heading">Community Guidelines</p>
+
+    <div class="rules-wrapper">
+      <div class="progress-track" role="progressbar" aria-labelledby="rules-heading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="rules-container" id="rules-container" tabindex="0" aria-label="Community guidelines, scroll to read all rules">
+
+        <div id="rules-content" lang="bn">
+          <h2>📜 Mission WhiteCoat — Group Rules</h2>
+
+          <h3>📚 Study First</h3>
+          <p>এই গ্রুপে পড়াশোনা হয়। অফটপিক আড্ডা আর random yap কম রাখো।</p>
+
+          <h3>🤝 Need Help?</h3>
+          <p>আটকে গেলে বলো। সবাই সব জানে না, কিন্তু কেউ না কেউ একটা রাস্তা ঠিকই দেখাবে।</p>
+
+          <h3>❤️ Respect Everyone</h3>
+          <p>কাউকে ছোট করা, ট্রল করা বা অস্বস্তিতে ফেলা যাবে না। Aura loss করো না।</p>
+
+          <h3>⏱️ Own Your Hours</h3>
+          <p>যতটুকু পড়েছ, ততটুকুই দাও। Fake hours দিয়ে নিজেকে sigma বানানোর দরকার নেই।</p>
+
+          <h3>⚔️ Stay Competitive</h3>
+          <p>জিতলে ভালো। হারলেও সমস্যা নেই। Delulu excuse দিয়ে লাভ নেই।</p>
+
+          <h3>📅 Stay Active</h3>
+          <p>পড়াশোনা না করলে YPT আর WhatsApp Group—দুই জায়গা থেকেই disappear করে দেওয়া হবে।</p>
+
+          <h3>📩 Inbox Rules</h3>
+          <ul>
+            <li>অকারণে কাউকে ইনবক্সে নক করা যাবে না।</li>
+            <li>গ্রুপের বিষয় গ্রুপেই বলবে। অ্যাডমিনকে মেনশন করবে, ইনবক্সে নক করবে না।</li>
+            <li>ব্যক্তিগত সমস্যা হলেও মেয়েরা মেয়ে অ্যাডমিনকে, ছেলেরা ছেলে অ্যাডমিনকে নক করতে পারবে না। জরুরি হলে গ্রুপে জানাবে।</li>
+            <li>কাউকে ইনবক্সে বিরক্ত করলে report হবে। পরে "just kidding" accepted না।</li>
+          </ul>
+
+          <h3>📍 Region Rules</h3>
+          <p>Region নিয়ে চালাকি করলে ধরা পড়বে। তারপর ৫টার পর থেকে কাউন্ট হবে, সাথে ৩ ঘণ্টা কাটা যাবে। Smartness দেখাতে গিয়ে clown হয়ে যেও না। Canon event.</p>
+
+          <h3>📱 Allowed Apps</h3>
+          <p>Allowed Apps ৫ ঘণ্টার বেশি বা Focus Time ৪ ঘণ্টার বেশি? Extra time পুরোটা কাটা হবে। তারপর আরও ২ ঘণ্টা। Stay cooked.</p>
+
+          <h3>🎯 Minimum Study Hours</h3>
+          <p>যৌক্তিক কারণ ছাড়া ৬ ঘণ্টার কম পড়া যাবে না। Result বের হওয়ার পর excuse দিয়ে লাভ নেই—তখন already cooked.</p>
+
+          <h3>💬 Keep It Clean</h3>
+          <p>স্প্যাম, অফটপিক ঝগড়া, বিজ্ঞাপন, অন্য গ্রুপের প্রচার—সব skip করো।</p>
+
+          <h3>🚪 No Free Pass</h3>
+          <p>শুধু member list-এ aura farm করার সুযোগ নেই। Active না থাকলে remove.</p>
+
+          <h3>📢 Fair Play</h3>
+          <p>চালাকি করে battle জিততে পারো। কিন্তু সেটা দিয়ে নিজেকে Beast ভাবার দরকার নেই—শেষমেশ ধরা পড়লে aura farming বের হয়ে যাবে।</p>
+
+          <h3>⚖️ Admin Decision</h3>
+          <p>সব পরিস্থিতির জন্য আলাদা নিয়ম লেখা সম্ভব নয়। তাই গ্রুপের স্বার্থে প্রয়োজনে অ্যাডমিনের সিদ্ধান্তই চূড়ান্ত।</p>
+
+          <h3>🌱 Stay Consistent</h3>
+          <p>একদিন কম হলে পরের দিন কভার করো। Just don't disappear.</p>
+
+          <p>Let your hours speak.</p>
+        </div>
+
+        <!-- Invisible marker used to detect when the user has scrolled to the bottom -->
+        <div id="rules-end"></div>
+
+      </div>
+
+      <div class="fade-overlay" id="fade-overlay"></div>
+    </div>
+
+    <p class="scroll-hint" id="scroll-hint">Scroll to the bottom to continue</p>
+
+    <!-- Agreement checkbox: disabled until rules are fully scrolled -->
+    <div class="agreement disabled" id="agreement-wrapper">
+      <input type="checkbox" id="agree-checkbox" disabled aria-describedby="scroll-hint">
+      <label for="agree-checkbox">I have read and agree to follow these rules.</label>
+    </div>
+
+    <!-- Continue button: disabled until checkbox is checked -->
+    <button type="button" class="btn" id="continue-btn" disabled>Enter Mission WhiteCoat</button>
+
+  </div>
+
+  <!-- ============ WELCOME SECTION (hidden initially) ============ -->
+  <div class="welcome-section" id="welcome-section" role="region" aria-label="Welcome">
+    <div class="welcome-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <p class="welcome-eyebrow">Access Granted</p>
+    <h2>Welcome to Mission WhiteCoat.</h2>
+    <p class="welcome-subtext">You've agreed to the community guidelines. Tap below to join the official WhatsApp Community.</p>
+
+    <a href="https://chat.whatsapp.com/B9WS2t9rBQE5abTmIxRZW4" id="whatsapp-link" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="#0b0b0d" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.86 9.86 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.12-2.9-6.99A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.14.82.84-3.06-.2-.31a8.22 8.22 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14-.01-.31-.01-.48-.01-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.02 2.59.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/>
+      </svg>
+      Join WhatsApp Community
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  Mission WhiteCoat &copy; 2026
+</footer>
+
+<script>
+  // ---------------------------------------------------------
+  // Mission WhiteCoat - Join Portal
+  // Pure vanilla JS, no dependencies, no backend, no build step.
+  // Functionality is unchanged from the previous version:
+  // scroll-to-bottom gating -> checkbox unlock -> button enable
+  // -> reveal welcome screen. This pass adds reliability
+  // hardening, a loading screen, and accessibility attributes.
+  // ---------------------------------------------------------
+
+  (function () {
+    'use strict';
+
+    // ---- Configuration ----
+    const WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/B9WS2t9rBQE5abTmIxRZW4";
+    const MIN_LOADER_MS = 900; // "about 1 second" before the page appears
+
+    // ---- Element references ----
+    const body = document.body;
+    const loader = document.getElementById('loader');
+    const rulesContainer = document.getElementById('rules-container');
+    const rulesEndMarker = document.getElementById('rules-end');
+    const scrollHint = document.getElementById('scroll-hint');
+    const agreementWrapper = document.getElementById('agreement-wrapper');
+    const agreeCheckbox = document.getElementById('agree-checkbox');
+    const continueBtn = document.getElementById('continue-btn');
+    const rulesFlow = document.getElementById('rules-flow');
+    const welcomeSection = document.getElementById('welcome-section');
+    const whatsappLink = document.getElementById('whatsapp-link');
+    const rulesContent = document.getElementById('rules-content');
+    const progressTrack = document.getElementById('progress-track');
+    const progressFill = document.getElementById('progress-fill');
+    const fadeOverlay = document.getElementById('fade-overlay');
+    const readingTimeEl = document.getElementById('reading-time');
+
+    // Set the WhatsApp invite link on the button (kept configurable in one place)
+    if (whatsappLink) {
+      whatsappLink.href = WHATSAPP_INVITE_LINK;
+    }
+
+    // ---- Loading screen ----
+    // Shows the Mission WhiteCoat mark for ~1 second, then fades out
+    // with a simple opacity transition. No motion, no scaling.
+    function hideLoader() {
+      loader.classList.add('is-hidden');
+      body.classList.remove('is-loading');
+      // Fully remove from layout/accessibility tree once the fade completes
+      window.setTimeout(() => {
+        loader.style.display = 'none';
+      }, 450);
+    }
+
+    window.addEventListener('load', () => {
+      window.setTimeout(hideLoader, MIN_LOADER_MS);
+    });
+
+    // Safety net: never let the loader block the page indefinitely
+    // (e.g. slow font load) — hide it after a hard cap either way.
+    window.setTimeout(hideLoader, 3000);
+
+    // ---- Estimate reading time from the rules content ----
+    // Purely presentational — does not affect the unlock logic.
+    function updateReadingTime() {
+      const text = rulesContent.textContent.trim();
+      const words = text.length ? text.split(/\s+/).length : 0;
+      const minutes = Math.max(1, Math.ceil(words / 200));
+      readingTimeEl.innerHTML = 'Estimated Read&nbsp;<strong>' + minutes + ' min</strong>';
+    }
+    updateReadingTime();
+
+    // ---- Scroll detection ----
+    // Primary: IntersectionObserver watching a marker placed right
+    // after the rules content. Falls back to a manual scroll-position
+    // check for browsers/edge-cases where the observer doesn't fire
+    // (e.g. content shorter than the container, or layout shifts).
+    let unlocked = false;
+
+    function unlockCheckbox() {
+      if (unlocked) return;
+      unlocked = true;
+      agreeCheckbox.disabled = false;
+      agreementWrapper.classList.remove('disabled');
+      scrollHint.classList.add('hidden');
+    }
+
+    function isScrolledToBottom() {
+      return (
+        rulesContainer.scrollTop + rulesContainer.clientHeight >=
+        rulesContainer.scrollHeight - 2
+      );
+    }
+
+    function updateProgressBar() {
+      const scrollable = rulesContainer.scrollHeight - rulesContainer.clientHeight;
+      const progress = scrollable > 0
+        ? (rulesContainer.scrollTop / scrollable) * 100
+        : 100;
+      const clamped = Math.min(100, Math.max(0, progress));
+
+      progressFill.style.width = clamped + '%';
+      progressTrack.setAttribute('aria-valuenow', Math.round(clamped));
+
+      fadeOverlay.classList.toggle('hidden', clamped >= 96);
+
+      if (isScrolledToBottom()) {
+        unlockCheckbox();
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            unlockCheckbox();
+          }
+        });
+      },
+      { root: rulesContainer, threshold: 1.0 }
+    );
+    observer.observe(rulesEndMarker);
+
+    // Passive scroll listener for smooth, non-blocking progress updates
+    rulesContainer.addEventListener('scroll', updateProgressBar, { passive: true });
+
+    // Recalculate on resize/orientation change, since container
+    // dimensions (and therefore scrollability) can change on mobile.
+    window.addEventListener('resize', updateProgressBar);
+
+    // If the rules are shorter than the visible area, there is
+    // nothing to scroll — unlock immediately once the page is ready.
+    window.addEventListener('load', () => {
+      updateProgressBar();
+      if (rulesContainer.scrollHeight <= rulesContainer.clientHeight) {
+        unlockCheckbox();
+        fadeOverlay.classList.add('hidden');
+        progressFill.style.width = '100%';
+        progressTrack.setAttribute('aria-valuenow', 100);
+      }
+    });
+
+    // ---- Enable Continue button only when checkbox is checked ----
+    agreeCheckbox.addEventListener('change', () => {
+      continueBtn.disabled = !agreeCheckbox.checked;
+    });
+
+    // ---- Handle Continue click ----
+    continueBtn.addEventListener('click', () => {
+      if (continueBtn.disabled) return;
+
+      // Hide the rules flow, show the welcome section
+      rulesFlow.classList.add('hidden');
+      welcomeSection.classList.add('active');
+
+      // Move focus to the welcome heading for screen-reader users
+      welcomeSection.setAttribute('tabindex', '-1');
+      welcomeSection.focus();
+    });
+  })();
+</script>
+
+</body>
+</html>
